@@ -6,9 +6,18 @@ Displayed on every application launch before the main LibraryApp window opens.
 """
 
 import tkinter as tk
+import webbrowser
 import config
 from gui.styles import COLORS, FONTS, enable_dpi_awareness, draw_vector_icon
 from gui.components import ModernButton, StatusBadge, draw_rounded_rect
+
+
+GITHUB_HANDLE = "@divyanshnema"
+DEFAULT_REPO_URL = "https://github.com/divyanshnema/Library-Management-System"
+SOURCE_ATTRIBUTION_TEXT = (
+    "This software was downloaded from the official GitHub repository of @divyanshnema. "
+    "Visit the repository for the original source code, documentation and updates."
+)
 
 
 USAGE_PERMISSIONS = [
@@ -46,7 +55,7 @@ class CopyrightNoticeWindow(tk.Tk):
         # ---------------------------------------------------------------------
         # Top Header Bar
         # ---------------------------------------------------------------------
-        self.header = tk.Frame(self, bg=COLORS["card"], padx=24, pady=16)
+        self.header = tk.Frame(self, bg=COLORS["card"], padx=24, pady=12)
         self.header.pack(side="top", fill="x")
 
         logo_wrap = tk.Canvas(self.header, width=40, height=40, bg=COLORS["card"], highlightthickness=0)
@@ -74,7 +83,7 @@ class CopyrightNoticeWindow(tk.Tk):
         # ---------------------------------------------------------------------
         # Footer Action Bar (packed side="bottom" before body so never clipped)
         # ---------------------------------------------------------------------
-        self.footer = tk.Frame(self, bg=COLORS["card"], padx=24, pady=14)
+        self.footer = tk.Frame(self, bg=COLORS["card"], padx=24, pady=10)
         self.footer.pack(side="bottom", fill="x")
         tk.Frame(self, bg=COLORS["border"], height=1).pack(side="bottom", fill="x")
 
@@ -84,7 +93,7 @@ class CopyrightNoticeWindow(tk.Tk):
             command=self._on_accept,
             variant="primary",
             width=235,
-            height=40,
+            height=38,
             bg=COLORS["card"],
         )
         self.continue_btn.pack(side="right")
@@ -92,7 +101,7 @@ class CopyrightNoticeWindow(tk.Tk):
         # ---------------------------------------------------------------------
         # Body Content
         # ---------------------------------------------------------------------
-        self.body = tk.Frame(self, bg=COLORS["bg"], padx=24, pady=18)
+        self.body = tk.Frame(self, bg=COLORS["bg"], padx=24, pady=10)
         self.body.pack(side="top", fill="both", expand=True)
 
         self.notice_heading_lbl = tk.Label(
@@ -103,15 +112,15 @@ class CopyrightNoticeWindow(tk.Tk):
             bg=COLORS["bg"],
             anchor="w",
         )
-        self.notice_heading_lbl.pack(fill="x", pady=(0, 10))
+        self.notice_heading_lbl.pack(fill="x", pady=(0, 6))
 
         self.card = tk.Frame(
             self.body,
             bg=COLORS["card"],
             highlightbackground=COLORS["border"],
             highlightthickness=1,
-            padx=20,
-            pady=16,
+            padx=18,
+            pady=10,
         )
         self.card.pack(fill="both", expand=True)
 
@@ -121,11 +130,11 @@ class CopyrightNoticeWindow(tk.Tk):
             font=FONTS["body_bold"],
             fg=COLORS["text_dark"],
             bg=COLORS["card"],
-            wraplength=540,
+            wraplength=590,
             justify="left",
             anchor="w",
         )
-        self.copyright_lbl.pack(fill="x", pady=(0, 4))
+        self.copyright_lbl.pack(fill="x", pady=(0, 2))
 
         self.project_lbl = tk.Label(
             self.card,
@@ -133,17 +142,17 @@ class CopyrightNoticeWindow(tk.Tk):
             font=FONTS["body"],
             fg=COLORS["text_secondary"],
             bg=COLORS["card"],
-            wraplength=540,
+            wraplength=590,
             justify="left",
             anchor="w",
         )
-        self.project_lbl.pack(fill="x", pady=(0, 12))
+        self.project_lbl.pack(fill="x", pady=(0, 8))
 
-        tk.Frame(self.card, bg=COLORS["border"], height=1).pack(fill="x", pady=(0, 12))
+        tk.Frame(self.card, bg=COLORS["border"], height=1).pack(fill="x", pady=(0, 6))
 
         for item_text in USAGE_PERMISSIONS:
             row = tk.Frame(self.card, bg=COLORS["card"])
-            row.pack(fill="x", pady=4)
+            row.pack(fill="x", pady=2)
             tk.Label(
                 row,
                 text="•",
@@ -159,33 +168,97 @@ class CopyrightNoticeWindow(tk.Tk):
                 font=FONTS["body"],
                 fg=COLORS["text_dark"],
                 bg=COLORS["card"],
-                wraplength=515,
+                wraplength=565,
                 justify="left",
                 anchor="w",
             ).pack(side="left", fill="x", expand=True)
 
-        tk.Frame(self.card, bg=COLORS["border"], height=1).pack(fill="x", pady=(12, 10))
+        tk.Frame(self.card, bg=COLORS["border"], height=1).pack(fill="x", pady=(6, 6))
 
-        repo_value = getattr(config, "SOURCE_REPO_URL", "Not published yet.") or "Not published yet."
-        repo_row = tk.Frame(self.card, bg=COLORS["card"])
-        repo_row.pack(fill="x")
+        # Original Source Code Attribution Box
+        self.source_box = tk.Frame(
+            self.card,
+            bg=COLORS["bg"],
+            highlightbackground=COLORS["border"],
+            highlightthickness=1,
+            padx=12,
+            pady=8,
+        )
+        self.source_box.pack(fill="x")
+
+        self.source_heading_lbl = tk.Label(
+            self.source_box,
+            text="ORIGINAL SOURCE CODE",
+            font=("Segoe UI", 9, "bold"),
+            fg=COLORS["primary"],
+            bg=COLORS["bg"],
+            anchor="w",
+        )
+        self.source_heading_lbl.pack(fill="x", pady=(0, 3))
+
+        gh_row = tk.Frame(self.source_box, bg=COLORS["bg"])
+        gh_row.pack(fill="x", pady=(0, 1))
+        tk.Label(
+            gh_row,
+            text="GitHub:",
+            font=FONTS["small"],
+            fg=COLORS["text_secondary"],
+            bg=COLORS["bg"],
+            width=11,
+            anchor="w",
+        ).pack(side="left")
+        self.github_user_lbl = tk.Label(
+            gh_row,
+            text=GITHUB_HANDLE,
+            font=FONTS["btn_sm"],
+            fg=COLORS["text_dark"],
+            bg=COLORS["bg"],
+            anchor="w",
+        )
+        self.github_user_lbl.pack(side="left")
+
+        repo_url = getattr(config, "SOURCE_REPO_URL", DEFAULT_REPO_URL) or DEFAULT_REPO_URL
+        self._repo_url = repo_url
+
+        repo_row = tk.Frame(self.source_box, bg=COLORS["bg"])
+        repo_row.pack(fill="x", pady=(0, 4))
         tk.Label(
             repo_row,
-            text="Source code repository:",
-            font=FONTS["body_bold"],
-            fg=COLORS["text_dark"],
-            bg=COLORS["card"],
+            text="Repository:",
+            font=FONTS["small"],
+            fg=COLORS["text_secondary"],
+            bg=COLORS["bg"],
+            width=11,
             anchor="w",
-        ).pack(side="left", padx=(0, 6))
+        ).pack(side="left")
         self.repo_lbl = tk.Label(
             repo_row,
-            text=repo_value,
-            font=FONTS["body"],
-            fg=COLORS["text_secondary"],
-            bg=COLORS["card"],
+            text=repo_url,
+            font=("Segoe UI", 9, "bold", "underline"),
+            fg=COLORS["primary"],
+            bg=COLORS["bg"],
+            cursor="hand2",
             anchor="w",
         )
         self.repo_lbl.pack(side="left", fill="x", expand=True)
+        self.repo_lbl.bind("<Button-1>", lambda _e: self._open_repo())
+        self.repo_lbl.bind("<Enter>", lambda _e: self.repo_lbl.configure(fg=COLORS["primary_hover"]))
+        self.repo_lbl.bind("<Leave>", lambda _e: self.repo_lbl.configure(fg=COLORS["primary"]))
+
+        self.source_statement_lbl = tk.Label(
+            self.source_box,
+            text=SOURCE_ATTRIBUTION_TEXT,
+            font=FONTS["small"],
+            fg=COLORS["text_secondary"],
+            bg=COLORS["bg"],
+            wraplength=560,
+            justify="left",
+            anchor="w",
+        )
+        self.source_statement_lbl.pack(fill="x")
+
+    def _open_repo(self):
+        webbrowser.open_new_tab(self._repo_url)
 
     def _fit_and_center(self):
         self.update_idletasks()

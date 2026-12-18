@@ -19,6 +19,8 @@ Provides modular, cohesive components following the Warm Minimal SaaS design sys
 
 import tkinter as tk
 from tkinter import ttk
+import webbrowser
+import config
 from gui.styles import COLORS, FONTS, draw_vector_icon
 
 
@@ -525,12 +527,38 @@ class Sidebar(tk.Frame):
             w.bind("<Enter>", lambda _e: self._style_exit(True, exit_icon, exit_lbl))
             w.bind("<Leave>", lambda _e: self._style_exit(False, exit_icon, exit_lbl))
 
+        # Subtle clickable GitHub source attribution footer
+        self.source_footer_lbl = tk.Label(
+            bottom_frame,
+            text="Source: github.com/divyanshnema",
+            font=("Segoe UI", 8),
+            fg=COLORS["text_secondary"],
+            bg=COLORS["sidebar"],
+            cursor="hand2",
+            anchor="w",
+            padx=10,
+        )
+        self.source_footer_lbl.pack(fill="x", pady=(6, 0))
+        self.source_footer_lbl.bind("<Button-1>", lambda _e: self._open_source_repo())
+        self.source_footer_lbl.bind(
+            "<Enter>",
+            lambda _e: self.source_footer_lbl.configure(fg=COLORS["primary"], font=("Segoe UI", 8, "underline")),
+        )
+        self.source_footer_lbl.bind(
+            "<Leave>",
+            lambda _e: self.source_footer_lbl.configure(fg=COLORS["text_secondary"], font=("Segoe UI", 8)),
+        )
+
         # Nav List
         nav_container = tk.Frame(self, bg=COLORS["sidebar"], padx=12)
         nav_container.pack(fill="both", expand=True)
 
         for key, label, icon_name in nav_items:
             self._create_nav_item(nav_container, key, label, icon_name)
+
+    def _open_source_repo(self):
+        repo_url = getattr(config, "SOURCE_REPO_URL", "https://github.com/divyanshnema/Library-Management-System")
+        webbrowser.open_new_tab(repo_url)
 
     def _style_exit(self, hovered, icon_c, lbl):
         bg = COLORS["danger_bg"] if hovered else COLORS["sidebar"]

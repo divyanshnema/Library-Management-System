@@ -37,5 +37,5 @@ DB_CONFIG = {
     "database": DB_NAME
 }
 
-# Source Code Repository URL (update with your GitHub repository link once published)
-SOURCE_REPO_URL = os.environ.get("SOURCE_REPO_URL", "Not published yet.")
+# Source Code Repository URL (official GitHub repository fallback)
+SOURCE_REPO_URL = os.environ.get("SOURCE_REPO_URL") or "https://github.com/divyanshnema/Library-Management-System"
