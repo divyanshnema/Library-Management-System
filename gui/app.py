@@ -134,10 +134,11 @@ class LibraryApp(tk.Tk):
         target.pack(fill="both", expand=True)
 
         # Refresh data cleanly from live MySQL
-        if screen_key == "issue_return" and tab:
+        if screen_key == "issue_return" and isinstance(target, IssueReturnView):
             target.refresh()
-            target.switch_tab(tab)
-        elif screen_key == "transactions":
+            if tab:
+                target.switch_tab(tab)
+        elif screen_key == "transactions" and isinstance(target, TransactionsView):
             target.refresh(student_id=student_id)
             if tab:
                 target.switch_tab(tab, student_id=student_id)

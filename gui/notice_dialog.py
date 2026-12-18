@@ -126,7 +126,7 @@ class CopyrightNoticeWindow(tk.Tk):
 
         self.copyright_lbl = tk.Label(
             self.card,
-            text="Copyright © 2026 Divyansh Nema, Harshit Vishwakarma and Sagar Loveanshi. All rights reserved.",
+            text="Copyright © 2026 Divyansh Nema, Harshit Vishwakarma and Sagar Lavvanshi. All rights reserved.",
             font=FONTS["body_bold"],
             fg=COLORS["text_dark"],
             bg=COLORS["card"],

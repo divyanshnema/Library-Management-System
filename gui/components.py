@@ -454,7 +454,7 @@ class Sidebar(tk.Frame):
 
         self.dev_third_lbl = tk.Label(
             self.developed_by_card,
-            text="Sagar Loveanshi",
+            text="Sagar Lavvanshi",
             font=("Segoe UI", 10, "bold"),
             fg=COLORS["text_dark"],
             bg=COLORS["card"],
